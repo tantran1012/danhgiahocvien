@@ -203,7 +203,7 @@
     </div>
     <div class="card row actions">
       <span id="fit"></span>
-      <button id="save">Lưu vào Google Sheet</button>
+      <button id="save">Lưu</button>
       <button id="pdf" class="alt">Xuất PDF</button>
       <button type="button" id="prevBtn" class="alt">Xem trước</button>
       <button id="copyPrev" class="ghost">Lấy nhận xét phiếu trước</button>
@@ -278,7 +278,7 @@
       <details open><summary>Bắt đầu nhanh</summary><ol>
         <li>Vào <b>Lớp học</b>, bấm <b>+ Thêm lớp</b>: chọn tên lớp, ngày bắt đầu, dán danh sách học viên (mỗi dòng một tên).</li>
         <li>Vào <b>Nhập phiếu</b>, chọn lớp và học viên, chấm sao và ghi nhận xét.</li>
-        <li>Kiểm tra khung <b>Xem trước phiếu</b>, bấm <b>Lưu vào Google Sheet</b>, rồi <b>Xuất PDF</b>.</li></ol></details>
+        <li>Kiểm tra khung <b>Xem trước phiếu</b>, bấm <b>Lưu</b>, rồi <b>Xuất PDF</b>.</li></ol></details>
       <details><summary>Nhập phiếu đánh giá</summary><ul>
         <li><b>Đánh giá tháng</b>: 8 tiêu chí, mỗi tiêu chí phải có số sao. Mỗi học viên một phiếu mỗi tháng.</li>
         <li><b>Đánh giá khóa học</b>: điểm thi Reading and Writing (0–50), Listening (0–25), Speaking (0–25), tổng tự cộng; kèm 3 tiêu chí chấm sao. Mỗi học viên một phiếu cho mỗi lớp.</li>
@@ -294,7 +294,7 @@
         <li>Ở <b>Dữ liệu</b> có thể xuất PDF nhiều phiếu đang lọc cùng lúc.</li></ul></details>
       <details><summary>Trạng thái đồng bộ</summary><ul>
         <li><b>✔ Đã đồng bộ</b>: thay đổi đã được lưu.</li>
-        <li><b>Đang đồng bộ…</b>: đang gửi lên Google Sheet, chưa nên đóng trang.</li>
+        <li><b>Đang đồng bộ…</b>: đang lưu, chưa nên đóng trang.</li>
         <li><b>● Chưa lưu</b>: phiếu đang nhập chưa bấm Lưu. Bấm vào ô trạng thái để biết còn chưa lưu ở trang, phiếu và mục nào.</li>
         <li><b>⚠ Lỗi đồng bộ</b>: xem thông báo lỗi, kiểm tra mạng rồi bấm <b>Tải lại</b>.</li></ul></details>
       <details><summary>Dữ liệu, tiến độ, biểu đồ</summary><ul>
@@ -383,7 +383,7 @@ function say(text, bad) {
 const STEPS = {
   login: ['Đang đăng nhập…', 'Đăng nhập thành công.'],
   getData: ['Đang tải dữ liệu…'],
-  saveRecord: ['Đang lưu vào Google Sheet…'],
+  saveRecord: ['Đang lưu…'],
   deleteRecord: ['Đang xóa phiếu…'],
   saveTeacher: ['Đang lưu giáo viên…'],
   saveClass: ['Đang lưu lớp…'],
@@ -503,7 +503,7 @@ function signOut() {
   $('cSearch').value = $('tSearch').value = ''; $('endWarn').hidden = true;
   document.querySelector('[name=type][value=month]').checked = true; setDisplay('stars');
   ['crits', 'table', 'count', 'pBody', 'chart', 'tTable', 'bList', 'tList', 'cList', 'fit', 'who'].forEach(k => $(k).replaceChildren());
-  $('save').textContent = 'Lưu vào Google Sheet';
+  $('save').textContent = 'Lưu';
   ['nav', 'form', 'list', 'progress', 'trend', 'bank', 'admin', 'teachers', 'account', 'help'].forEach(k => $(k).hidden = true);
   $('login').hidden = false;
   scrollTo(0, 0);
@@ -645,7 +645,7 @@ function newForm() {
   editing = null; stars = D.criteria.map(() => 0); setDisplay(lastDisplay);
   D.criteria.forEach((_, i) => $('c' + i).value = $('n' + i).value = '');
   ['rw', 'sp', 'ls', 'strengths', 'improve', 'overall'].forEach(k => $(k).value = '');
-  $('stu').value = ''; $('save').textContent = 'Lưu vào Google Sheet';
+  $('stu').value = ''; $('save').textContent = 'Lưu';
   showNotes(); paint(); mode(); resetBase(); refresh();
 }
 function refresh() {
@@ -714,7 +714,7 @@ function open_(r) {
 }
 // Nếu đã có phiếu cho học viên trong kỳ này thì mở ra để sửa
 // Thành phiếu mới: mọi nội dung đang có đều chưa lưu
-function detach() { editing = null; $('save').textContent = 'Lưu vào Google Sheet'; base = entries().map(e => e.empty); mark(); refresh(); }
+function detach() { editing = null; $('save').textContent = 'Lưu'; base = entries().map(e => e.empty); mark(); refresh(); }
 async function findExisting(field) {
   const f = read();
   const r = D.records.find(x => x.type === f.type && x.classId === f.classId && x.student === f.student &&
@@ -1412,7 +1412,7 @@ $('pdf').onclick = () => {
   if (!f.student) return say('Hãy chọn học viên.', true);
   exportPdf([f]).then(() => {
     if (f.type === 'course' && !f.course) say('⚠ Đã tạo PDF, nhưng lớp chưa nhập ngày kết thúc.', true);
-    else if (dirty) say('Đã tạo PDF. Lưu ý: nội dung chưa được lưu vào Google Sheet.', true);
+    else if (dirty) say('Đã tạo PDF. Lưu ý: nội dung chưa được lưu vào hệ thống.', true);
   });
 };
 </script>
